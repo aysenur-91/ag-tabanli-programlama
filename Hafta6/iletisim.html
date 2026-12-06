@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim | AfterCredits</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="ust-menu">
+
+        <h1>After<span>Credits</span></h1>
+
+        <nav>
+            <a href="index.html">Ana Sayfa</a>
+            <a href="diziler.html">Diziler</a>
+            <a href="turler.html">Türler</a>
+            <a href="hakkimizda.html">Hakkımızda</a>
+            <a href="iletisim.html" class="aktif">İletişim</a>
+        </nav>
+
+    </header>
+
+    <!-- SAYFA BAŞLIĞI -->
+    <section class="sayfa-baslik">
+        <p class="kucuk-baslik">İLETİŞİM</p>
+        <h2>Bize Ulaş </h2>
+        <p>Bir önerin ya da sorun mu var? Yaz, mutlaka okuyalım.</p>
+    </section>
+
+    <!-- FORM + BİLGİ KUTUSU -->
+    <section class="iletisim-duzeni">
+
+        <form class="iletisim-formu" id="iletisim-formu" novalidate>
+
+            <label for="ad">Adın</label>
+            <input type="text" id="ad" name="ad" placeholder="Adını yaz">
+
+            <label for="eposta">E-posta</label>
+            <input type="email" id="eposta" name="eposta" placeholder="ornek@mail.com">
+
+            <label for="konu">Konu</label>
+            <select id="konu" name="konu">
+                <option value="genel">Genel</option>
+                <option value="dizi-oner">Dizi öner</option>
+                <option value="oneri">Öneri</option>
+                <option value="hata">Hata bildirimi</option>
+            </select>
+
+            <label for="mesaj">Mesajın</label>
+            <textarea id="mesaj" name="mesaj" rows="6" placeholder="Mesajını yaz..."></textarea>
+
+            <button type="submit" class="form-butonu">Gönder</button>
+
+            <!-- JavaScript hata ya da teşekkür mesajını buraya yazacak -->
+            <p class="form-mesaj" id="form-mesaj"></p>
+
+        </form>
+
+        <aside class="iletisim-bilgi">
+            <p class="kucuk-baslik">BİLGİLER</p>
+            <h3>Bize şuralardan da ulaşabilirsin</h3>
+
+            <p><strong>E-posta</strong><br>aftercredits@gmail.com</p>
+            <p><strong>Instagram</strong><br>@aftercredits</p>
+            <p><strong>Yanıt süresi</strong><br>Genellikle birkaç gün içinde</p>
+        </aside>
+
+    </section>
+
+    <!-- SIK SORULAN SORULAR (tıklayınca açılır, JavaScript gerekmez) -->
+    <section class="sss">
+        <p class="kucuk-baslik">SIK SORULAN SORULAR</p>
+        <div class="sss-liste">
+
+            <details class="soru">
+                <summary>Sitede izleyebilir miyim?</summary>
+                <p>AfterCredits bir keşif sitesidir. Dizileri burada izleyemezsin, sana neyi izleyeceğini bulmanda yardımcı olur.</p>
+            </details>
+
+            <details class="soru">
+                <summary>Yeni dizi önerebilir miyim?</summary>
+                <p>Elbette. Yukarıdaki formdan konu olarak “Dizi öner” seçip bize yazabilirsin.</p>
+            </details>
+
+            <details class="soru">
+                <summary>Dizi bilgileri ne sıklıkla güncelleniyor?</summary>
+            </details>
+
+            <details class="soru">
+                <summary>Bir hata buldum, ne yapmalıyım?</summary>
+                <p>Formdan konu olarak “Hata bildirimi” seçip hatayı kısaca anlatman yeterli.</p>
+            </details>
+        </div>
+    </section>
+
+    <footer class="alt-bilgi">
+
+        <p>Lights, camera, action</p>
+        <p>Dizi dünyasını keşfetmeye devam et.</p>
+
+        <p class="telif">
+            © 2026 AfterCredits | Tüm hakları saklıdır.
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
