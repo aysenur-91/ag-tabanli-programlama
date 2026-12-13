@@ -1,0 +1,1336 @@
+/* ==========================================================
+   AFTERCREDITS | stil.css
+   Bölümler: Genel · Menü · Ana Sayfa · Diziler · Türler ·
+             Hakkımızda · İletişim · Yardımcı · Responsive
+   ========================================================== */
+
+/* ---------- RENK DEĞİŞKENLERİ (rengi tek yerden değiştir) ---------- */
+:root {
+    --krem: #E8DDC8;       /* başlıklar */
+    --mavi: #A5BCD6;       /* vurgu, butonlar */
+    --yazi: #C4D5E7;       /* paragraf yazıları */
+    --soluk: #8FAAC4;      /* küçük ve soluk yazılar */
+    --lacivert: #07182B;   /* koyu zemin */
+}
+
+/* ---------- GENEL AYARLAR ---------- */
+* {
+    box-sizing: border-box;
+}
+
+/* Form elemanları sitenin yazı tipini kullansın */
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #102943;
+    color: var(--krem);
+
+    /* Sabit arka plan görseli ve koyu geçiş katmanı */
+    background-image:
+        linear-gradient(
+            rgba(5, 15, 29, 0.25),
+            rgba(5, 15, 29, 0.55)
+        ),
+        url("img/arka-plan4-banner.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* ---------- ÜST MENÜ ---------- */
+.ust-menu {
+    position: relative;
+    width: 100%;
+    min-height: 155px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 85px;
+    background: linear-gradient(to bottom, rgba(5, 15, 29, 0.85), transparent);
+}
+
+/* Menü altındaki kaybolan ince çizgi */
+.ust-menu::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(165, 188, 214, 0.5), transparent);
+}
+
+/* ---------- LOGO ---------- */
+.ust-menu h1 {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 40px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    animation: logoGiris 1s ease-out;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    color: var(--krem);
+    text-decoration: none;
+    text-shadow:
+        0 0 12px rgba(165, 188, 214, 0.5),
+        0 0 30px rgba(165, 188, 214, 0.25);
+    transition: 0.3s;
+}
+
+.logo:hover {
+    text-shadow:
+        0 0 14px rgba(165, 188, 214, 0.8),
+        0 0 40px rgba(165, 188, 214, 0.45);
+}
+
+/* "After" ince, "Credits" kalın ve mavi */
+.logo-after {
+    font-weight: 400;
+}
+
+.logo-credits {
+    font-weight: 800;
+    color: var(--mavi);
+}
+
+@keyframes logoGiris {
+    from { opacity: 0; transform: translateY(-15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ust-menu h1 {
+        animation: none;
+    }
+}
+
+.ust-menu nav {
+    display: flex;
+    gap: 45px;
+}
+
+.ust-menu nav a {
+    color: var(--krem);
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: 600;
+    padding: 10px 5px;
+    transition: 0.3s;
+    border-bottom: 3px solid transparent;
+}
+
+.ust-menu nav a:hover {
+    color: var(--mavi);
+}
+
+.ust-menu nav a.aktif {
+    color: var(--krem);
+    border-bottom-color: var(--mavi);
+}
+
+/* ---------- ANA SAYFA: ÖNE ÇIKAN (HERO) ---------- */
+.one-cikan {
+    width: 100%;
+    max-width: 1900px;
+    min-height: 700px;
+    margin: 35px auto 60px;
+    padding: 65px;
+    display: flex;
+    align-items: flex-end;
+    border-radius: 18px;
+    overflow: hidden;
+
+    background-image:
+        linear-gradient(to top, rgba(5, 15, 29, 0.95), transparent 85%),
+        linear-gradient(to right, rgba(5, 15, 29, 0.8), transparent),
+        url("img/ana-sayfa2-banner.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.one-cikan-icerik {
+    max-width: 750px;
+}
+
+.etiket {
+    color: var(--mavi);
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.one-cikan h2 {
+    color: var(--krem);
+    font-size: 65px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.one-cikan h2 span {
+    display: block;
+    color: var(--krem);
+}
+
+.one-cikan-icerik > p:not(.etiket) {
+    color: var(--yazi);
+    font-size: 19px;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+/* Ana aksiyon butonu */
+.incele {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 16px 35px;
+    background-color: var(--mavi);
+    color: var(--lacivert);
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.incele:hover {
+    background-color: var(--krem);
+    transform: translateY(-4px);
+}
+
+/* ---------- ANA SAYFA: KEŞİF BÖLÜMÜ ---------- */
+.kesif-bolumu {
+    width: 94%;
+    max-width: 1550px;
+    margin: 0 auto;
+    padding: 90px 0 110px;
+}
+
+.kesif-baslik {
+    text-align: center;
+    max-width: 950px;
+    margin: 0 auto 65px;
+    position: relative;
+}
+
+.kucuk-baslik {
+    color: var(--mavi);
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.kesif-baslik h2 {
+    color: var(--krem);
+    font-size: 55px;
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.kesif-baslik h2 span {
+    display: block;
+    color: var(--krem);
+}
+
+.kesif-baslik p:last-child {
+    max-width: 750px;
+    margin: 0 auto;
+    color: var(--yazi);
+    font-size: 19px;
+    line-height: 1.9;
+}
+
+/* 3 sütunlu keşif kartları */
+.kesif-kartlari {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.kesif-karti {
+    position: relative;
+    overflow: hidden;
+    min-height: 350px;
+    display: flex;
+    align-items: flex-end;
+    padding: 30px;
+    border-radius: 16px;
+
+    background-size: cover;
+    background-position: center;
+
+    transition: 0.3s;
+}
+
+.kart-bir {
+    background-image:
+        linear-gradient(to top, var(--lacivert), transparent 85%),
+        url("img/kesfet.jpeg");
+}
+
+.kart-iki {
+    background-image:
+        linear-gradient(to top, var(--lacivert), transparent 85%),
+        url("img/tanis.jpeg");
+}
+
+.kart-uc {
+    background-image:
+        linear-gradient(to top, var(--lacivert), transparent 85%),
+        url("img/favori.jpeg");
+}
+
+.kesif-karti:hover {
+    transform: translateY(-8px);
+}
+
+.kart-yazi {
+    position: relative;
+    z-index: 2;
+}
+
+.kart-yazi span {
+    color: var(--mavi);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.kart-yazi h3 {
+    color: white;
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.kart-yazi p {
+    color: var(--yazi);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* ---------- SON ÇAĞRI BANDI VE ALT BİLGİ ---------- */
+.son-cagri {
+    text-align: center;
+    padding: 85px 20px;
+    margin: 30px auto 80px;
+    background: linear-gradient(135deg, #0D203A, #17395F);
+    border-top: 1px solid rgba(165, 188, 214, 0.3);
+    border-bottom: 1px solid rgba(165, 188, 214, 0.3);
+}
+
+.son-cagri p {
+    color: var(--mavi);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.son-cagri h2 {
+    color: var(--krem);
+    font-size: 42px;
+    margin: 25px 0;
+}
+
+.son-cagri a {
+    display: inline-block;
+    padding: 15px 35px;
+    background-color: var(--mavi);
+    color: var(--lacivert);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 17px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.son-cagri a:hover {
+    background-color: var(--krem);
+    transform: translateY(-4px);
+}
+
+.alt-bilgi {
+    text-align: center;
+    padding: 45px 20px;
+    background-color: #091A2D;
+    border-top: 3px solid var(--mavi);
+}
+
+.alt-bilgi p {
+    color: var(--yazi);
+    font-size: 15px;
+}
+
+.alt-bilgi .telif {
+    margin-top: 30px;
+    font-size: 13px;
+    color: var(--soluk);
+}
+
+/* Alt bilgi: Bize Ulaş butonu */
+.alt-bilgi .incele {
+    margin-top: 20px;
+    padding: 12px 30px;
+    font-size: 16px;
+}
+
+/* Alt bilgi: sosyal medya bağlantıları */
+.sosyal-baslik {
+    margin: 30px 0 0;
+    color: var(--mavi);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.sosyal-medya {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.sosyal-medya a {
+    padding: 8px 20px;
+    border: 1px solid rgba(165, 188, 214, 0.35);
+    border-radius: 8px;
+    color: var(--yazi);
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.sosyal-medya a:hover {
+    background-color: var(--mavi);
+    border-color: var(--mavi);
+    color: var(--lacivert);
+    transform: translateY(-3px);
+}
+
+/* ---------- DİZİLER: BANNER VE ARAMA KUTUSU ---------- */
+.diziler-banner {
+    width: 100%;
+    max-width: 1900px;
+    min-height: 500px;
+    margin: 35px auto 50px;
+    padding: 50px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 18px;
+    background-image:
+        linear-gradient(rgba(5, 15, 29, 0.25), rgba(5, 15, 29, 0.45)),
+        url("img/arka2-plan-banner.jpeg");
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.diziler-banner h2 {
+    margin: 15px 0;
+    color: var(--krem);
+    font-size: 60px;
+}
+
+.diziler-banner-icerik > p:not(.etiket) {
+    margin: 0 auto 30px;
+    color: var(--yazi);
+    font-size: 19px;
+}
+
+.arama-kutusu {
+    display: flex;
+    max-width: 620px;
+    margin: 0 auto;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(165, 188, 214, 0.5);
+    background-color: rgba(9, 26, 45, 0.9);
+}
+
+.arama-kutusu input {
+    flex: 1;
+    padding: 16px 20px;
+    border: none;
+    background: transparent;
+    color: var(--krem);
+    font-size: 17px;
+}
+
+.arama-kutusu input::placeholder {
+    color: var(--soluk);
+}
+
+.arama-kutusu input:focus-visible {
+    outline: 2px solid var(--mavi);
+    outline-offset: -2px;
+}
+
+.arama-kutusu button {
+    padding: 0 30px;
+    border: none;
+    background-color: var(--mavi);
+    color: var(--lacivert);
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.arama-kutusu button:hover {
+    background-color: var(--krem);
+}
+
+/* ---------- DİZİLER: KATEGORİ SATIRLARI VE KARTLAR ---------- */
+.dizi-bolumleri {
+    width: 94%;
+    max-width: 1900px;
+    margin: 0 auto;
+    padding: 20px 0 80px;
+}
+
+.dizi-bolumu {
+    margin-bottom: 70px;
+}
+
+.dizi-bolum-baslik {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 22px;
+    padding-left: 4px;
+}
+
+.dizi-bolum-baslik h2 {
+    margin: 0;
+    color: var(--krem);
+    font-size: 32px;
+}
+
+.dizi-bolum-baslik a {
+    color: var(--mavi);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.dizi-bolum-baslik a:hover {
+    color: var(--krem);
+}
+
+/* 5 sütunlu dizi kart satırı */
+.dizi-satir {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.dizi-karti {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #0D203A, #17395F);
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+    border: 1px solid rgba(165, 188, 214, 0.15);
+}
+
+.dizi-karti img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+/* Kartın altından yukarı koyu geçiş katmanı */
+.dizi-karti::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(7, 24, 43, 0.95), transparent 65%);
+}
+
+.dizi-karti:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+}
+
+.dizi-karti:hover img {
+    transform: scale(1.06);
+}
+
+.dizi-karti:focus-visible {
+    outline: 3px solid var(--mavi);
+    outline-offset: 3px;
+}
+
+.dizi-bilgi {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    padding: 16px 18px;
+}
+
+.dizi-bilgi h3 {
+    margin: 0 0 4px;
+    color: #fff;
+    font-size: 19px;
+}
+
+.dizi-bilgi p {
+    margin: 0;
+    color: var(--yazi);
+    font-size: 14px;
+}
+
+.etiket-yeni {
+    position: absolute;
+    right: 18px;
+    bottom: 16px;
+    padding: 3px 10px;
+    background-color: var(--mavi);
+    color: var(--lacivert);
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+/* ---------- TÜRLER: BANNER VE GİRİŞ METNİ ---------- */
+.turler-banner {
+    width: 100%;
+    max-width: 1900px;
+    min-height: 500px;
+    margin: 35px auto 50px;
+    padding: 50px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 18px;
+
+    background-image:
+        linear-gradient(rgba(5, 15, 29, 0.25), rgba(5, 15, 29, 0.35)),
+        url("img/arka-plan-banner3.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.turler-banner h2 {
+    margin: 15px 0;
+    color: var(--krem);
+    font-size: 60px;
+}
+
+.turler-banner-icerik > p:not(.etiket) {
+    margin: 0 auto 30px;
+    color: var(--yazi);
+    font-size: 19px;
+}
+
+.tur-giris {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 0 20px 55px;
+}
+
+.tur-giris .kucuk-baslik {
+    margin: 0 0 18px;
+}
+
+.tur-giris p:last-child {
+    margin: 0;
+    color: var(--yazi);
+    font-size: 19px;
+    line-height: 1.9;
+}
+
+.tur-giris::after {
+    content: "";
+    display: block;
+    height: 1px;
+    max-width: 400px;
+    margin: 40px auto 0;
+    background: linear-gradient(to right, transparent, rgba(165, 188, 214, 0.5), transparent);
+}
+
+/* ---------- TÜRLER: KARTLAR VE SEÇİLİ DURUM ---------- */
+.turler-icerik {
+    width: 94%;
+    max-width: 1900px;
+    margin: 0 auto;
+    padding: 20px 0 80px;
+}
+
+.tur-kartlari {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.tur-karti {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 300px;
+    padding: 28px;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 2px solid rgba(165, 188, 214, 0.15);
+    background-color: #0D203A;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+}
+
+.tur-karti:hover {
+    transform: translateY(-8px);
+}
+
+.tur-karti:focus-visible {
+    outline: 3px solid var(--mavi);
+    outline-offset: 3px;
+}
+
+/* Tür kartlarına özel görseller */
+.tur-dram {
+    background-image:
+        linear-gradient(to top, rgba(7, 24, 43, 0.95), rgba(7, 24, 43, 0.15) 75%),
+        url("img/dram.jpg");
+}
+
+.tur-gerilim {
+    background-image:
+        linear-gradient(to top, rgba(7, 24, 43, 0.95), rgba(7, 24, 43, 0.15) 75%),
+        url("img/gerilim.jpg");
+}
+
+.tur-komedi {
+    background-image:
+        linear-gradient(to top, rgba(7, 24, 43, 0.95), rgba(7, 24, 43, 0.15) 75%),
+        url("img/komedi.jpg");
+}
+
+.tur-bilim-kurgu {
+    background-image:
+        linear-gradient(to top, rgba(7, 24, 43, 0.95), rgba(7, 24, 43, 0.15) 75%),
+        url("img/bilim-kurgu.jpg");
+}
+
+.tur-fantastik {
+    background-image:
+        linear-gradient(to top, rgba(7, 24, 43, 0.95), rgba(7, 24, 43, 0.15) 75%),
+        url("img/fantastik.jpg");
+}
+
+.tur-aksiyon {
+    background-image:
+        linear-gradient(to top, rgba(7, 24, 43, 0.95), rgba(7, 24, 43, 0.15) 75%),
+        url("img/savas.jpg");
+}
+
+.tur-polisiye {
+    background-image:
+        linear-gradient(to top, rgba(7, 24, 43, 0.95), rgba(7, 24, 43, 0.15) 75%),
+        url("img/polisiye.jpg");
+}
+
+.tur-romantik {
+    background-image:
+        linear-gradient(to top, rgba(7, 24, 43, 0.95), rgba(7, 24, 43, 0.15) 75%),
+        url("img/romantik.jpg");
+}
+
+.tur-animasyon {
+    background-image:
+        linear-gradient(to top, rgba(7, 24, 43, 0.95), rgba(7, 24, 43, 0.15) 75%),
+        url("img/animasyon.jpg");
+}
+
+.tur-karti h3 {
+    margin: 10px 0 8px;
+    color: #fff;
+    font-size: 28px;
+}
+
+.tur-karti p {
+    margin: 0 0 16px;
+    color: var(--yazi);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.tur-link {
+    color: var(--krem);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Seçili tür kartı vurgusu */
+.tur-karti.secili {
+    border-color: var(--mavi);
+    box-shadow: 0 0 0 4px rgba(165, 188, 214, 0.18), 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* Seçilen türün dizilerinin açıldığı alan */
+.tur-sonuc {
+    margin-top: 56px;
+}
+
+.tur-sonuc:empty {
+    display: none;
+}
+
+/* ---------- ORTAK SAYFA BAŞLIĞI (Hakkımızda + İletişim) ---------- */
+.sayfa-baslik {
+    position: relative;
+    text-align: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 100px 20px 70px;
+}
+
+.sayfa-baslik h2 {
+    margin: 26px 0;
+    color: var(--krem);
+    font-size: 68px;
+    line-height: 1.2;
+}
+
+.sayfa-baslik h2 span {
+    display: block;
+}
+
+.sayfa-baslik p:last-child {
+    max-width: 860px;
+    margin: 0 auto;
+    color: var(--yazi);
+    font-size: 23px;
+    line-height: 1.9;
+}
+
+/* ---------- HAKKIMIZDA: HİKÂYE ---------- */
+.hikaye {
+    width: 94%;
+    max-width: 1900px;
+    margin: 0 auto 120px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+}
+
+.hikaye-yazi h3 {
+    margin: 20px 0 26px;
+    color: var(--krem);
+    font-size: 52px;
+    line-height: 1.3;
+}
+
+.hikaye-yazi p:not(.kucuk-baslik) {
+    color: var(--yazi);
+    font-size: 22px;
+    line-height: 1.9;
+}
+
+.hikaye-gorsel {
+    min-height: 560px;
+    border-radius: 18px;
+    border: 1px solid rgba(165, 188, 214, 0.2);
+    background-color: #0D203A;
+    background-image:
+        linear-gradient(to top, rgba(7, 24, 43, 0.6), transparent 70%),
+        url("img/hakkimizda.jpg");
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- HAKKIMIZDA: DEĞER KARTLARI ---------- */
+.deger-bolumu {
+    width: 94%;
+    max-width: 1900px;
+    margin: 0 auto 120px;
+}
+
+.deger-kartlari {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+}
+
+.deger-karti {
+    padding: 48px;
+    border-radius: 16px;
+    border: 1px solid rgba(165, 188, 214, 0.2);
+    background-color: rgba(9, 26, 45, 0.75);
+    transition: 0.3s;
+
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background-size: cover;
+    background-position: center;
+}
+
+.deger-karti:hover {
+    transform: translateY(-8px);
+}
+
+.deger-karti span {
+    color: var(--mavi);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.deger-karti h3 {
+    margin: 14px 0 12px;
+    color: #fff;
+    font-size: 36px;
+}
+
+.deger-karti p {
+    margin: 0;
+    color: var(--yazi);
+    font-size: 20px;
+    line-height: 1.7;
+}
+
+.deger-bir {
+    background-image: linear-gradient(to top, var(--lacivert), transparent 85%), url("img/kesfet2.jpg");
+}
+
+.deger-iki {
+    background-image: linear-gradient(to top, var(--lacivert), transparent 85%), url("img/sec.jpg");
+}
+
+.deger-uc {
+    background-image: linear-gradient(to top, var(--lacivert), transparent 85%), url("img/izle.jpg");
+}
+
+/* ---------- HAKKIMIZDA: ÇAĞRI KUTUSU ---------- */
+.iletisim-cagri {
+    width: 94%;
+    max-width: 1900px;
+    margin: 0 auto 120px;
+    padding: 110px 40px;
+    text-align: center;
+    border-radius: 18px;
+    border: 1px solid rgba(165, 188, 214, 0.3);
+    background: linear-gradient(135deg, #0D203A, #17395F);
+}
+
+.iletisim-cagri h3 {
+    margin: 24px 0 16px;
+    color: var(--krem);
+    font-size: 56px;
+}
+
+.iletisim-cagri p:not(.kucuk-baslik) {
+    margin: 0 auto 12px;
+    max-width: 800px;
+    color: var(--yazi);
+    font-size: 22px;
+    line-height: 1.8;
+}
+
+/* ---------- İLETİŞİM: FORM VE BİLGİ KUTUSU ---------- */
+.iletisim-duzeni {
+    width: 94%;
+    max-width: 1900px;
+    margin: 0 auto 120px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.iletisim-formu,
+.iletisim-bilgi {
+    padding: 56px;
+    border-radius: 18px;
+    border: 1px solid rgba(165, 188, 214, 0.2);
+    background-color: rgba(9, 26, 45, 0.75);
+}
+
+.iletisim-formu label {
+    display: block;
+    margin: 22px 0 10px;
+    color: var(--mavi);
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.iletisim-formu label:first-child {
+    margin-top: 0;
+}
+
+.iletisim-formu input,
+.iletisim-formu select,
+.iletisim-formu textarea {
+    width: 100%;
+    padding: 18px 20px;
+    border: 1px solid rgba(165, 188, 214, 0.3);
+    border-radius: 8px;
+    background-color: rgba(5, 15, 29, 0.6);
+    color: var(--krem);
+    font-size: 20px;
+}
+
+.iletisim-formu textarea {
+    resize: vertical;
+}
+
+.iletisim-formu input::placeholder,
+.iletisim-formu textarea::placeholder {
+    color: var(--soluk);
+}
+
+.iletisim-formu input:focus-visible,
+.iletisim-formu select:focus-visible,
+.iletisim-formu textarea:focus-visible {
+    outline: 2px solid var(--mavi);
+    outline-offset: 1px;
+}
+
+.form-butonu {
+    margin-top: 30px;
+    padding: 19px 50px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--mavi);
+    color: var(--lacivert);
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-butonu:hover {
+    background-color: var(--krem);
+    transform: translateY(-4px);
+}
+
+/* JavaScript'in yazdığı hata / teşekkür mesajı */
+.form-mesaj {
+    margin: 20px 0 0;
+    font-size: 19px;
+}
+
+.form-mesaj:empty {
+    display: none;
+}
+
+.form-mesaj.hata {
+    color: #F2B8B5;
+}
+
+.form-mesaj.basarili {
+    color: #BFE3C0;
+}
+
+.iletisim-bilgi h3 {
+    margin: 18px 0 28px;
+    color: var(--krem);
+    font-size: 36px;
+    line-height: 1.3;
+}
+
+.iletisim-bilgi p {
+    margin: 0 0 24px;
+    color: var(--yazi);
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+.iletisim-bilgi strong {
+    color: var(--krem);
+}
+
+.iletisim-bilgi .not {
+    margin: 0;
+    color: var(--soluk);
+    font-size: 15px;
+}
+
+/* ---------- İLETİŞİM: SIK SORULAN SORULAR ---------- */
+.sss {
+    width: 94%;
+    max-width: 1300px;
+    margin: 0 auto 130px;
+    text-align: center;
+}
+
+.sss-liste {
+    margin-top: 36px;
+    text-align: left;
+}
+
+.soru {
+    margin-bottom: 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(165, 188, 214, 0.2);
+    background-color: rgba(9, 26, 45, 0.75);
+}
+
+.soru summary {
+    padding: 28px 32px;
+    color: var(--krem);
+    font-size: 22px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.soru summary:hover {
+    color: var(--mavi);
+}
+
+.soru p {
+    margin: 0;
+    padding: 0 32px 30px;
+    color: var(--yazi);
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+/* ---------- YARDIMCI SINIFLAR (JavaScript kullanır) ---------- */
+.gizli {
+    display: none !important;
+}
+
+.sonuc-yok {
+    text-align: center;
+    margin: 20px 0 40px;
+    color: var(--yazi);
+    font-size: 19px;
+}
+
+/* ==========================================================
+   RESPONSIVE (tüm sayfalar, genişten dara)
+   ========================================================== */
+
+/* ---- 1200px: Diziler ---- */
+@media (max-width: 1200px) {
+    .dizi-satir {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ---- 900px: tablet ---- */
+@media (max-width: 900px) {
+    /* Menü */
+    .ust-menu {
+        flex-direction: column;
+        padding: 25px 15px;
+        gap: 20px;
+    }
+
+    .ust-menu nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .ust-menu nav a {
+        font-size: 17px;
+    }
+
+    /* Ana sayfa */
+    .one-cikan {
+        min-height: 500px;
+        padding: 35px;
+    }
+
+    .one-cikan h2 {
+        font-size: 45px;
+    }
+
+    .kesif-kartlari {
+        grid-template-columns: 1fr;
+    }
+
+    .kesif-karti {
+        min-height: 300px;
+    }
+
+    /* Diziler */
+    .dizi-bolum-baslik h2 {
+        font-size: 26px;
+    }
+
+    /* Türler */
+    .tur-kartlari {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* 9. kart tek kalmasın */
+    .tur-karti:nth-child(9) {
+        grid-column: 1 / -1;
+    }
+
+    /* Hakkımızda + İletişim */
+    .sayfa-baslik h2 {
+        font-size: 44px;
+    }
+
+    .hikaye,
+    .iletisim-duzeni {
+        grid-template-columns: 1fr;
+    }
+
+    .hikaye {
+        gap: 50px;
+    }
+
+    .hikaye-gorsel {
+        min-height: 340px;
+    }
+
+    .deger-kartlari {
+        grid-template-columns: 1fr;
+    }
+
+    .deger-karti {
+        min-height: 320px;
+    }
+}
+
+/* ---- 600px: telefon ---- */
+@media (max-width: 600px) {
+    /* Menü ve ana sayfa */
+    .ust-menu h1 {
+        font-size: 26px;
+    }
+
+    .one-cikan {
+        min-height: 430px;
+        padding: 25px;
+    }
+
+    .one-cikan h2 {
+        font-size: 36px;
+    }
+
+    .one-cikan-icerik > p:not(.etiket) {
+        font-size: 16px;
+    }
+
+    .kesif-baslik h2 {
+        font-size: 36px;
+    }
+
+    .kesif-baslik p:last-child {
+        font-size: 16px;
+    }
+
+    .son-cagri h2 {
+        font-size: 30px;
+    }
+
+    /* Diziler: yatay kaydırılabilir satır */
+    .dizi-satir {
+        display: flex;
+        overflow-x: auto;
+        gap: 14px;
+        padding-bottom: 12px;
+        scroll-snap-type: x mandatory;
+    }
+
+    .dizi-karti {
+        flex: 0 0 75%;
+        scroll-snap-align: start;
+    }
+
+    .dizi-bolum-baslik h2 {
+        font-size: 22px;
+    }
+
+    .diziler-banner,
+    .turler-banner {
+        min-height: 280px;
+        padding: 35px 20px;
+    }
+
+    .diziler-banner h2,
+    .turler-banner h2 {
+        font-size: 34px;
+    }
+
+    .diziler-banner-icerik > p:not(.etiket),
+    .turler-banner-icerik > p:not(.etiket) {
+        font-size: 16px;
+    }
+
+    /* Türler */
+    .tur-kartlari {
+        grid-template-columns: 1fr;
+    }
+
+    .tur-karti {
+        min-height: 220px;
+    }
+
+    .tur-karti:nth-child(9) {
+        grid-column: auto;
+    }
+
+    .tur-giris p:last-child {
+        font-size: 16px;
+    }
+
+    /* Hakkımızda + İletişim */
+    .sayfa-baslik {
+        padding: 60px 20px 40px;
+    }
+
+    .sayfa-baslik h2 {
+        font-size: 34px;
+    }
+
+    .sayfa-baslik p:last-child {
+        font-size: 17px;
+    }
+
+    .hikaye-yazi h3 {
+        font-size: 32px;
+    }
+
+    .iletisim-cagri {
+        padding: 50px 20px;
+    }
+
+    .iletisim-cagri h3 {
+        font-size: 30px;
+    }
+
+    .iletisim-formu,
+    .iletisim-bilgi {
+        padding: 28px;
+    }
+}
