@@ -39,5 +39,7 @@ Hafta 6: https://drive.google.com/file/d/1XcvH7zR6oW47OwuJFD9N5a1iEwr5sdMF/view?
 
 Hafta 7: https://drive.google.com/file/d/1Bd0XQLWdQTSBwae_8vIjQ4OSTQLbA9FV/view?usp=drive_link
 
+Hafta 8: https://drive.google.com/file/d/15Nut6GKBuljjj-LMu1YBHxkoJ3FpWq9g/view?usp=drive_link
+
 Geliştirme Süreci
 Proje, HTML ve CSS kullanılarak geliştirilmektedir. İlerleyen aşamalarda yeni özellikler ve tasarım iyileştirmeleri eklenmesi planlanmaktadır.
