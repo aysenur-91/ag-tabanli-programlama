@@ -70,6 +70,7 @@ Projenin haftalık geliştirme aşamalarını ve HTML, CSS çalışmalarını a�
 - [Hafta 6 Video Anlatımı](https://drive.google.com/file/d/1XcvH7zR6oW47OwuJFD9N5a1iEwr5sdMF/view?usp=drive_link)
 - [Hafta 7 Video Anlatımı](https://drive.google.com/file/d/1Bd0XQLWdQTSBwae_8vIjQ4OSTQLbA9FV/view?usp=drive_link)
 - [Hafta 8 Video Anlatımı](https://drive.google.com/file/d/15Nut6GKBuljjj-LMu1YBHxkoJ3FpWq9g/view?usp=drive_link)
+- [Hafta 9 Video Anlatımı](https://drive.google.com/file/d/1r2unrzijWt6-WQSerXN7J7d8VS-oGs1t/view?usp=drive_link)
 
 ## Geliştirme Süreci
 
